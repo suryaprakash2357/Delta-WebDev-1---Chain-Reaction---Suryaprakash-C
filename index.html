@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Chain Reaction - Normal Mode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Chain Reaction</h1>
+            <div id="game-info">
+                <div class="timer-box">
+                    <span>Turn Timer:</span>
+                    <span id="turn-timer">30</span>s
+                </div>
+                <div class="timer-box">
+                    <span>Game Timer:</span>
+                    <span id="game-timer">600</span>s
+                </div>
+                <div id="scoreboard">
+                    <span>Player 1: <span id="score-p1">0</span></span>
+                    <span>Player 2: <span id="score-p2">0</span></span>
+                </div>
+            </div>
+            <div id="controls">
+                <button id="pause-btn">Pause</button>
+                <button id="resume-btn" disabled>Resume</button>
+                <button id="restart-btn">Restart</button>
+            </div>
+            <div id="turn-indicator">Player 1's turn</div>
+        </header>
+        <div id="grid"></div>
+        <div id="move-history">
+            <h3>Move History</h3>
+            <ul id="history-list"></ul>
+        </div>
+    </div>
+    <script src="game_engine.js"></script>
+    <script src="state_manager.js"></script>
+    <script src="ui_controller.js"></script>
+    <script src="event_handler.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            window.gameApp = new EventHandler();
+            window.gameApp.init();
+        });
+    </script>
+</body>
+</html>
